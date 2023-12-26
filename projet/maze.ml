@@ -25,7 +25,7 @@ let rec dump_file (file : in_channel) : unit =
 (* ****************|  4 fonctions de base  |******************* *)
 
 (* --help *)
-let display_help_message () =
+let display_help_message () : unit =
 	Printf.printf "Options de Maze.exe:\n";
 
 	Printf.printf ("\nmaze.exe print <fichier.laby> : 
@@ -43,7 +43,7 @@ let display_help_message () =
 ;;
 
 (* print <file.laby> *)
-let read_and_print filename =
+let read_and_print (filename : string) : unit =
     try
       let file = open_in filename in
       dump_file file
