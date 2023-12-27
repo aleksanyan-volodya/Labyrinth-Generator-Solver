@@ -1,13 +1,9 @@
-(* renvoie l'erreur @err *)
-let general_error (err : exn) : unit =
-  failwith (Printexc.to_string err)
-;;
 
 (*
 * @file: in_chanel -> fichier ouvert en lecture 
 * @return -> affiche le contenu de @file ligne par ligne
 *
-* Si erreur alors "general_error err"
+* Si erreur alors "Grid.general_error err"
 *)
 let rec dump_file (file : in_channel) : unit =
   try
@@ -19,8 +15,27 @@ let rec dump_file (file : in_channel) : unit =
       close_in file
   | err -> 
       close_in file; 
-      general_error err
+      Grid.general_error err
 ;;
+
+
+(*
+* @c_in: in_chanel -> fichier ouvert en lecture 
+* @return : string list -> une liste de strings (cf. les lignes du @c_in)
+*)
+let read_file (c_in : in_channel) : string list =
+  let rec loop acc =
+  try
+    let line = input_line c_in in
+    loop (line :: acc)
+  with
+    End_of_file -> 
+      close_in c_in; 
+      List.rev acc (* accumulé à l'envers *)
+  in
+  loop []
+;;
+
 
 (* ****************|  4 fonctions de base  |******************* *)
 
@@ -48,7 +63,7 @@ let print (filename : string) : unit =
       let file = open_in filename in
       dump_file file
     with
-    | err -> general_error err
+    | err -> Grid.general_error err
 ;;
 
 (* ****************|  Ligne de commande  |******************* *)
