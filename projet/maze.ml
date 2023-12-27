@@ -43,7 +43,7 @@ let display_help_message () : unit =
 ;;
 
 (* print <file.laby> *)
-let read_and_print (filename : string) : unit =
+let print (filename : string) : unit =
     try
       let file = open_in filename in
       dump_file file
@@ -55,7 +55,7 @@ let read_and_print (filename : string) : unit =
 
 match Array.to_list Sys.argv with
   [ _; "--help" ] -> display_help_message()
-  | [ _; "print"; file ] -> read_and_print file
+  | [ _; "print"; file ] -> print file
   | [ _; "solve"; file ] -> failwith "Faire solve_lab file"(* solve_lab file *)
   | [ _; "random"; n; m; r] ->  failwith "Faire generer_lab n m r"
   | _ -> failwith "ligne de commande invalide"
