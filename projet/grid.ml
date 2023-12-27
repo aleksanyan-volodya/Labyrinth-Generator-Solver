@@ -40,7 +40,17 @@ let print_with_filename filename =
 ;;
 
 
-let list_to_arrayOfStrings file_in =
-  Array.of_list (read_file_listOfStrings file_in)
+let read_file_to_2D_array file_in =
+  let rec loop acc =
+    try
+      let line = input_line file_in in
+      let char_array = Array.init (String.length line) (String.get line) in
+      loop (char_array :: acc)
+    with End_of_file ->
+      close_in file_in;
+      Array.of_list (List.rev acc)
+  in
+  loop []
 ;;
+
 

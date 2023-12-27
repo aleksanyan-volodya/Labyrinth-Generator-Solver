@@ -20,11 +20,9 @@ val print_in_channel : in_channel -> unit
 val read_file_listOfStrings : in_channel -> string list
 
 
-
-
 (* Prends le nom du fichier et affiche le contenu sur terminal *)
 val print_with_filename : string -> unit 
 
 
-(*string machin*)
-val list_to_arrayOfStrings : (in_channel) -> string array
+(* in_channel fichier vers Array 2D de chars *)
+val read_file_to_2D_array : in_channel -> char array array
