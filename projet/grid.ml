@@ -29,3 +29,13 @@ let read_file_listOfStrings file_in =
   in
   loop []
 ;;
+
+
+(* Prends le nom du fichier et affiche le contenu sur terminal *)
+let print_with_filename filename =
+  try
+    let file_in = open_in filename in
+    print_in_channel file_in
+  with
+    err -> general_error err
+;;

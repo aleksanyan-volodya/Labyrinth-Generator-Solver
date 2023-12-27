@@ -18,3 +18,9 @@ val print_in_channel : in_channel -> unit
 * @return : string list -> une liste de strings (cf. les lignes du @c_in)
 *)
 val read_file_listOfStrings : in_channel -> string list
+
+
+
+
+(* Prends le nom du fichier et affiche le contenu sur terminal *)
+val print_with_filename : string -> unit 
