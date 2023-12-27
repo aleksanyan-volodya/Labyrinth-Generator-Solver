@@ -53,4 +53,6 @@ let read_file_to_2D_array file_in =
   loop []
 ;;
 
-
+let affiche_2D_array array = 
+   Array.iter (fun arr -> Array.iter (fun c -> Printf.printf "%c " c) arr; Printf.printf "\n" ) array; Printf.printf "\n"
+;;
