@@ -31,7 +31,6 @@ let read_file_listOfStrings file_in =
 ;;
 
 
-(* Prends le nom du fichier et affiche le contenu sur terminal *)
 let print_with_filename filename =
   try
     let file_in = open_in filename in
@@ -39,3 +38,9 @@ let print_with_filename filename =
   with
     err -> general_error err
 ;;
+
+
+let list_to_arrayOfStrings file_in =
+  Array.of_list (read_file_listOfStrings file_in)
+;;
+

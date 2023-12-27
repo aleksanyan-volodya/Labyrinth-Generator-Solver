@@ -24,3 +24,7 @@ val read_file_listOfStrings : in_channel -> string list
 
 (* Prends le nom du fichier et affiche le contenu sur terminal *)
 val print_with_filename : string -> unit 
+
+
+(*string machin*)
+val list_to_arrayOfStrings : (in_channel) -> string array
