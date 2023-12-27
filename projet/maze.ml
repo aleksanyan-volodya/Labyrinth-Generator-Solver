@@ -1,41 +1,4 @@
 
-(*
-* @file: in_chanel -> fichier ouvert en lecture 
-* @return -> affiche le contenu de @file ligne par ligne
-*
-* Si erreur alors "Grid.general_error err"
-*)
-let rec dump_file (file : in_channel) : unit =
-  try
-    let line = input_line file in
-    Printf.printf "%s\n" line;
-    dump_file file
-  with
-  |  End_of_file -> 
-      close_in file
-  | err -> 
-      close_in file; 
-      Grid.general_error err
-;;
-
-
-(*
-* @c_in: in_chanel -> fichier ouvert en lecture 
-* @return : string list -> une liste de strings (cf. les lignes du @c_in)
-*)
-let read_file (c_in : in_channel) : string list =
-  let rec loop acc =
-  try
-    let line = input_line c_in in
-    loop (line :: acc)
-  with
-    End_of_file -> 
-      close_in c_in; 
-      List.rev acc (* accumulé à l'envers *)
-  in
-  loop []
-;;
-
 
 (* ****************|  4 fonctions de base  |******************* *)
 
@@ -57,20 +20,20 @@ let display_help_message () : unit =
     pour le générateur de nombres aléatoires.\n\n")
 ;;
 
-(* print <file.laby> *)
-let print (filename : string) : unit =
-    try
-      let file = open_in filename in
-      dump_file file
-    with
-    | err -> Grid.general_error err
+(* Prends le nom du fichier et affiche le contenu sur terminal *)
+let print_with_filename (filename : string) : unit =
+  try
+    let file_in = open_in filename in
+    Grid.print_in_channel file_in (*affiche le laby si possible*)
+  with
+    err -> Grid.general_error err
 ;;
 
 (* ****************|  Ligne de commande  |******************* *)
 
 match Array.to_list Sys.argv with
   [ _; "--help" ] -> display_help_message()
-  | [ _; "print"; file ] -> print file
+  | [ _; "print"; file ] -> print_with_filename file
   | [ _; "solve"; file ] -> failwith "Faire solve_lab file"(* solve_lab file *)
   | [ _; "random"; n; m; r] ->  failwith "Faire generer_lab n m r"
   | _ -> failwith "ligne de commande invalide"
