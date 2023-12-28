@@ -29,3 +29,6 @@ val read_file_to_2D_array : in_channel -> char array array
 
 (* Affiche Array 2D de chars *)
 val affiche_2D_array : char array array -> unit
+
+(* Vérifie si un Array 2D est un labyrinthe *)
+val est_lab : char array array -> bool
