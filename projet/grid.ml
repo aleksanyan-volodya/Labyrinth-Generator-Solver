@@ -56,3 +56,55 @@ let read_file_to_2D_array file_in =
 let affiche_2D_array array = 
    Array.iter (fun arr -> Array.iter (fun c -> Printf.printf "%c " c) arr; Printf.printf "\n" ) array; Printf.printf "\n"
 ;;
+
+let est_lab lab =
+  
+  let height = Array.length lab in
+  if height = 0 then false (* Array vide *)
+  else 
+  let width = Array.length lab.(0) in
+
+  (* Sous-fonction pour vérifier la longueur uniforme des lignes *)
+  let check_line_lengths () =
+    Array.for_all (fun line -> Array.length line = width) lab
+  in
+
+  (* Sous-sous-fonction pour vérifier les bords horizontales *)
+  let est_bord_horizontal i j =
+    let char = lab.(i).(j) in
+    if j mod 2 = 0 then char = '+' 
+    else char = '-'
+  in
+
+  (* Sous-sous-fonction pour vérifier les bords verticales *)
+  let est_bord_vertical i j =
+    let char = lab.(i).(j) in
+    if i mod 2 = 0 then char = '+' 
+    else char = '|'
+  in
+
+  (* Sous-fonction pour vérifier les bords *)
+  let check_bords () =
+    let rec check_ligne i j =
+      if j >= width then true (* On a parcouru toutes les colonnes *)
+      else if not (est_bord_horizontal i j) then false
+      else check_ligne i (j + 1)
+    in
+    let rec check_colonne i j =
+      if i >= height then true (* On a parcouru toutes les lignes *)
+      else if not (est_bord_vertical i j) then false
+      else check_colonne (i + 1) j
+    in
+    check_ligne 0 0 && check_ligne (height - 1) 0 && check_colonne 0 0 && check_colonne 0 (width - 1)
+  in
+  
+  (* Sous-fonction pour vérifier la présence d'une entrée et d'une sortie *)
+  let check_es () = 
+    let s = ref false in (* On initialise le pointeur booléen de l'entrée *)
+    let e = ref false in (* On initialise le pointeur booléen de la sortie *)
+    Array.iter (fun arr -> Array.iter (fun c -> if c = 'S' then s := true else if c = 'E' then e := true else ()) arr) lab;
+    !s && !e 
+  in
+    
+  check_line_lengths () && check_bords () && check_es()
+;;
