@@ -13,6 +13,6 @@ Todo :
  - [x] Afficher le fichier <file.laby>
  - [x] fichier to 2D-Array of chars
  - [x] afficher 2D Array
- - [ ] verifier si le labyrinth est valide ou pas (cf. sujet)
+ - [x] verifier si le labyrinth est valide ou pas (cf. sujet)
 
   
