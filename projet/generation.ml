@@ -25,3 +25,35 @@ let opposee = function
 ;;
 
 
+
+(* Algo de Backstage pour creer le laby.
+* La fonction utilise le backtracking pour creer le laby, 
+* mais egalement les operateurs binaires pour l'affichage  *)
+
+let rec backstage_generation cx cy grille =
+
+  (* On shuffle l'array qui contient les 4 coordonnées *)
+  (* De cette manière la generation depends de la seed entrée en argument*)
+  let directions = Array.map (fun value -> (value, Random.int 3)) [|N; S; E; O|] in 
+    Array.sort (fun (_, sort1) (_, sort2) -> compare sort1 sort2) directions;
+  let directions = Array.map (fun (value, _) -> value) directions in
+
+
+  Array.iter (fun direction ->
+    let nx = cx + dx direction in (* Pour savoir de quelle mur parle-t-on (en bas) *)
+    let ny = cy + dy direction in (* Pour savoir de quelle mur parle-t-on (à droite) *)
+    
+    if (ny >= 0) && (ny < hauteur) 
+    && (nx >= 0) && (nx < largeur) 
+    && grille.(ny).(nx) = 0 then begin
+
+      grille.(cy).(cx) <- grille.(cy).(cx) lor (dir_valeur direction);
+      grille.(ny).(nx) <- grille.(ny).(nx) lor (dir_valeur (opposee direction));
+
+      (* affichage grille ; (* Cette ligne servira pour à afficher la genreration de la grille pas à pas *) *)
+      backstage_generation nx ny grille
+    end
+  ) directions
+;;
+
+backstage_generation 0 0 grille;;
