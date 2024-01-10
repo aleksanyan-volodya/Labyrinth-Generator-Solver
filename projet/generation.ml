@@ -29,7 +29,7 @@ let shuffle dirs =
   ;;
 
 (* Affichage *)
-let affichage_stylee grille = 
+let affichage_stylee grille largeur = 
 
   (* Fonction pour afficher le mur d'en haut *)
 	let rec mur_haut_aux bis = 

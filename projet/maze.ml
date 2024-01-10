@@ -31,7 +31,7 @@ match Array.to_list Sys.argv with
   let n = int_of_string n in 
   let r = int_of_string r in 
     Random.init r; (* initialisation par le seed *)
-    let x = Generation.backstage_generation n m in Printf.printf "ok"
+    let grille = Generation.backstage_generation n m in Generation.affichage_stylee grille m
   | _ -> failwith "ligne de commande invalide"
 ;;
 
