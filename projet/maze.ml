@@ -20,10 +20,18 @@ let display_help_message () : unit =
 (* ****************|  Ligne de commande  |******************* *)
 
 match Array.to_list Sys.argv with
-  [ _; "--help" ] -> display_help_message()
-  | [ _; "print"; file ] -> Grid.print_with_filename file
-  | [ _; "solve"; file ] -> failwith "Faire solve_lab file"(* solve_lab file *)
-  | [ _; "random"; n; m; r] ->  failwith "Faire generer_lab n m r"
+  [ _; "--help" ] -> 
+    display_help_message()
+  | [ _; "print"; file ] -> 
+    Grid.print_with_filename file
+  | [ _; "solve"; file ] -> 
+    failwith "Faire solve_lab file"(* solve_lab file *)
+  | [ _; "random"; n; m; r] ->  
+  let m = int_of_string m in 
+  let n = int_of_string n in 
+  let r = int_of_string r in 
+    Random.init r; (* initialisation par le seed *)
+    let x = Generation.backstage_generation n m in Printf.printf "ok"
   | _ -> failwith "ligne de commande invalide"
 ;;
 

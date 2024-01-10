@@ -1,11 +1,3 @@
-let largeur = 10;; (* c'est juste pour un test. Après ca sera donné en argument *) 
-let hauteur = 10;; (* idem *)
-let seed = 42;; (* idem *)
-
-Random.init seed;; (* initialisation par le seed *)
-
-let grille = Array.make_matrix hauteur largeur 0;; (* pour creer la matrice vide *)
-
 type dir = N | S | E | O;; (* pour faciliter les directions (Nord, Sud, ... *)
 
 let dir_valeur = function
@@ -25,19 +17,27 @@ let opposee = function
 ;;
 
 
+let shuffle dirs =
+  let directions = 
+    Array.map (fun value -> (value, Random.int 3)
+    ) dirs in 
+    Array.sort (fun (_, sort1) (_, sort2) -> compare sort1 sort2
+    ) directions ;
+
+    Array.map ( fun (value, _) -> value
+    ) directions
+  ;;
 
 (* Algo de Backstage pour creer le laby.
 * La fonction utilise le backtracking pour creer le laby, 
 * mais egalement les operateurs binaires pour l'affichage  *)
 
-let rec backstage_generation cx cy grille =
+let rec backstage_generation_bis cx cy hauteur largeur grille =
 
   (* On shuffle l'array qui contient les 4 coordonnées *)
   (* De cette manière la generation depends de la seed entrée en argument*)
-  let directions = Array.map (fun value -> (value, Random.int 3)) [|N; S; E; O|] in 
-    Array.sort (fun (_, sort1) (_, sort2) -> compare sort1 sort2) directions;
-  let directions = Array.map (fun (value, _) -> value) directions in
 
+  let directions = shuffle [|N; S; E; O|] in
 
   Array.iter (fun direction ->
     let nx = cx + dx direction in (* Pour savoir de quelle mur parle-t-on (en bas) *)
@@ -51,9 +51,14 @@ let rec backstage_generation cx cy grille =
       grille.(ny).(nx) <- grille.(ny).(nx) lor (dir_valeur (opposee direction));
 
       (* affichage grille ; (* Cette ligne servira pour à afficher la genreration de la grille pas à pas *) *)
-      backstage_generation nx ny grille
+      backstage_generation_bis nx ny hauteur largeur grille
     end
   ) directions
 ;;
 
-backstage_generation 0 0 grille;;
+let backstage_generation hauteur largeur = 
+  let grille = Array.make_matrix hauteur largeur 0 in 
+
+  backstage_generation_bis 0 0 hauteur largeur grille;
+  grille
+;;
