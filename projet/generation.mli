@@ -8,7 +8,6 @@ val dy: dir -> int ;;
 
 val opposee: dir -> dir ;;
 
-
 (* Algo de Backstage pour creer le laby.
 * La fonction utilise le backtracking pour creer le laby, 
 * mais egalement les operateurs binaires pour l'affichage  *)
