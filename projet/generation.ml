@@ -67,7 +67,6 @@ let affichage grille n m =
     in
 	affichage_stylee grille s e
 
-affichage
 (* Algo de Backstage pour creer le laby.
 * La fonction utilise le backtracking pour creer le laby, 
 * mais egalement les operateurs binaires pour l'affichage  *)
