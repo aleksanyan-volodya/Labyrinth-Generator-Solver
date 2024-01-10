@@ -29,7 +29,7 @@ let shuffle dirs =
   ;;
 
 (* Affichage *)
-let affichage_stylee grille largeur = 
+let affichage_stylee grille largeur s e = 
 
   (* Fonction pour afficher le mur d'en haut *)
 	let rec mur_haut_aux bis = 
@@ -45,8 +45,9 @@ let affichage_stylee grille largeur =
   Array.iteri (fun y ligne ->
     print_char '|'; (* Mur première ligne de tout à gauche *)
     Array.iteri (fun x case -> 
-        Printf.printf (if (case land dir_valeur E) <> 0 then "  " else " |" ) 
-		) ligne;
+		Printf.printf (if s = (x, y) then "S" else if e = (x, y) then "E" else " ");
+        Printf.printf (if (case land dir_valeur E) <> 0 then " " else "|" ) 
+	) ligne;
     print_newline ();
    print_char '+'; (* Mur deuxième ligne de tout à gauche *)
     Array.iteri (fun x case -> 
