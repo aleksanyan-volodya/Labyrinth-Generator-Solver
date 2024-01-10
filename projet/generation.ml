@@ -29,33 +29,43 @@ let shuffle dirs =
   ;;
 
 (* Affichage *)
-let affichage_stylee grille largeur s e = 
-
-  (* Fonction pour afficher le mur d'en haut *)
-	let rec mur_haut_aux bis = 
-		if bis < largeur then begin
-			Printf.printf "+-";
-			mur_haut_aux (bis+1)
-		end 
+let affichage grille n m = 
+	let startEnd n m =
+	   let s = (Random.int n, Random.int m) in
+	   let e = (Random.int n, Random.int m) in
+	   if e <> s then (s, e) else 
+		   let e1, e2 = e in
+		   (s, (e1 + 1 mod n, e2))
 	in
-	(* On affiche un + à la fin *)
-	mur_haut_aux 0; Printf.printf "+\n";
-  
-  (* On affiche les cases *)
-  Array.iteri (fun y ligne ->
-    print_char '|'; (* Mur première ligne de tout à gauche *)
-    Array.iteri (fun x case -> 
-		Printf.printf (if s = (x, y) then "S" else if e = (x, y) then "E" else " ");
-        Printf.printf (if (case land dir_valeur E) <> 0 then " " else "|" ) 
-	) ligne;
-    print_newline ();
-   print_char '+'; (* Mur deuxième ligne de tout à gauche *)
-    Array.iteri (fun x case -> 
-        Printf.printf (if (case land dir_valeur S) <> 0 then " +" else "-+")
-    ) ligne;
-	print_newline ();
-  ) grille
-;;
+	let s, e = startEnd n m in
+	
+	let affichage_stylee grille s e = 
+	  (* Fonction pour afficher le mur d'en haut *)
+		let rec mur_haut_aux bis = 
+			if bis < m then begin
+				Printf.printf "+-";
+				mur_haut_aux (bis+1)
+			end 
+		in
+		(* On affiche un + à la fin *)
+		mur_haut_aux 0; Printf.printf "+\n";
+
+
+	  Array.iteri (fun y ligne ->
+		print_char '|'; (* Mur première ligne de tout à gauche *)
+		Array.iteri (fun x case -> 
+			Printf.printf (if s = (x, y) then "S" else if e = (x, y) then "E" else " ");
+			Printf.printf (if (case land dir_valeur E) <> 0 then " " else "|" ) 
+		) ligne;
+		print_newline ();
+	   print_char '+'; (* Mur deuxième ligne de tout à gauche *)
+		Array.iteri (fun x case -> 
+			Printf.printf (if (case land dir_valeur S) <> 0 then " +" else "-+")
+		) ligne;
+		print_newline ();
+	  ) grille
+    in
+	affichage_stylee grille s e
 
 
 (* Algo de Backstage pour creer le laby.
