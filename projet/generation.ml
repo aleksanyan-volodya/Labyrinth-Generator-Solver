@@ -35,7 +35,7 @@ let affichage grille n m =
 	   let e = (Random.int n, Random.int m) in
 	   if e <> s then (s, e) else 
 		   let e1, e2 = e in
-		   (s, (e1 + 1 mod n, e2))
+		   (s, ((e1+1) mod n, e2))
 	in
 	let s, e = startEnd n m in
 	
@@ -51,15 +51,15 @@ let affichage grille n m =
 		mur_haut_aux 0; Printf.printf "+\n";
 
 
-	  Array.iteri (fun y ligne ->
+	  Array.iteri (fun x ligne ->
 		print_char '|'; (* Mur première ligne de tout à gauche *)
-		Array.iteri (fun x case -> 
+		Array.iteri (fun y case -> 
 			Printf.printf (if s = (x, y) then "S" else if e = (x, y) then "E" else " ");
 			Printf.printf (if (case land dir_valeur E) <> 0 then " " else "|" ) 
 		) ligne;
 		print_newline ();
 	   print_char '+'; (* Mur deuxième ligne de tout à gauche *)
-		Array.iteri (fun x case -> 
+		Array.iteri (fun y case -> 
 			Printf.printf (if (case land dir_valeur S) <> 0 then " +" else "-+")
 		) ligne;
 		print_newline ();
