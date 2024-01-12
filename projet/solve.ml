@@ -16,16 +16,16 @@ let coordsS grille =
 ;;
 
 let estLibreE grille x y =
-  if grille.(x).(y+1) = ' ' then true else false
+  grille.(x).(y+1) = ' '
 
 let estLibreO grille x y = 
-  if grille.(x).(y-1) = ' ' then true else false
+  grille.(x).(y-1) = ' '
   
 let estLibreN grille x y = 
-  if grille.(x-1).(y) = ' ' then true else false
+  grille.(x-1).(y) = ' '
 
 let estLibreS grille x y = 
-  if grille.(x+1).(y) = ' ' then true else false
+  grille.(x+1).(y) = ' '
 
 
 
