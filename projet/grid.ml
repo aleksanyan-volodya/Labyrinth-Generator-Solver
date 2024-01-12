@@ -101,12 +101,19 @@ let est_lab lab =
     check_ligne 0 0 && check_ligne (height - 1) 0 && check_colonne 0 0 && check_colonne 0 (width - 1)
   in
   
-  (* Sous-fonction pour vérifier la présence d'une entrée et d'une sortie *)
-  let check_es () = 
-    let s = ref false in (* On initialise le pointeur booléen de l'entrée *)
-    let e = ref false in (* On initialise le pointeur booléen de la sortie *)
-    Array.iter (fun arr -> Array.iter (fun c -> if c = 'S' then s := true else if c = 'E' then e := true else ()) arr) lab;
-    !s && !e 
+  (* Sous-fonction pour vérifier s'il y a que un Start et que un End *)
+  let check_es() = 
+     let rec loop i j accS accE =
+	     if i >= height then (accS, accE)
+		   else if j >= width then loop (i+1) 0 accS accE
+		   else 
+		     match lab.(i).(j) with
+		       | 'S' -> loop i (j+1) (accS+1) accE
+			     | 'E' -> loop (i+1) j accS (accE+1)
+			     | _ -> loop i (j+1) accS accE
+	   in
+     let cptS, cptE = loop 0 0 0 0 in
+	   cptS = 1 && cptE = 1
   in
     
   check_line_lengths () && check_bords () && check_es()
