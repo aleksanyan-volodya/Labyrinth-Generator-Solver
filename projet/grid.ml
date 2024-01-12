@@ -101,20 +101,74 @@ let est_lab lab =
     check_ligne 0 0 && check_ligne (height - 1) 0 && check_colonne 0 0 && check_colonne 0 (width - 1)
   in
   
+ 
+  
   (* Sous-fonction pour vérifier s'il y a que un Start et que un End *)
   let check_es() = 
      let rec loop i j accS accE =
-	     if i >= height then (accS, accE)
-		   else if j >= width then loop (i+1) 0 accS accE
-		   else 
-		     match lab.(i).(j) with
-		       | 'S' -> loop i (j+1) (accS+1) accE
-			     | 'E' -> loop (i+1) j accS (accE+1)
-			     | _ -> loop i (j+1) accS accE
-	   in
+	    if i >= height then (accS, accE)
+		else if j >= width then loop (i+1) 0 accS accE
+		else 
+		   match lab.(i).(j) with
+		      | 'S' -> loop i (j+1) (accS+1) accE
+			  | 'E' -> loop i (j+1) accS (accE+1)
+			  | _ -> loop i (j+1) accS accE
+	 in
      let cptS, cptE = loop 0 0 0 0 in
-	   cptS = 1 && cptE = 1
+	 cptS = 1 && cptE = 1
+  in
+  
+  (* Sous-fonction qui vérifie si il n'y a que des char: '|', '-', '+', 'S', 'E', ' ', '\n' *)
+  let check_char() =
+	  let rec loop i j =
+		  if i >= height then true
+		  else if j >= width then loop (i+1) 0
+		  else
+			  match lab.(i).(j) with
+				  | '|' -> loop i (j+1)
+				  | '-' -> loop i (j+1)
+				  | '+' -> loop i (j+1)
+				  | 'S' -> loop i (j+1)
+				  | 'E' -> loop i (j+1)
+				  | ' ' -> loop i (j+1)
+				  | '\n' -> loop i (j+1)
+				  | _ -> false
+	  in
+	  loop 0 0
+  in
+  
+ (* Sous-fonction qui vérifie que le contenu de la grille soit correcte *)
+  let check_contenu() = 
+	  let rec loop i j =
+		  if i >= height then true
+		  else if j >= width then loop (i + 1) 0
+		  else
+			  let case = lab.(i).(j) in
+			  if i mod 2 = 0 then (* lignes paires *)
+				  match case with
+					  | '|' -> false
+					  | _ -> if j mod 2 = 0 then
+							   match case with
+							   | '+' -> loop i (j + 1)
+							   | _ -> false
+							 else match case with
+							   | '+' -> false
+							   | _ -> loop i (j+1)
+		  	else (* lignes impaires *)
+			  	if j mod 2 = 1 then (* colonnes impaires *)
+				    match case with
+					    | '-' -> false
+					    | '+' -> false
+					    | '|' -> false
+					    | _ -> loop i (j + 1)
+				  else 
+					  match case with
+					    | '-' -> false
+					    | '+' -> false
+					    | _ -> loop i (j + 1)
+	    in
+	    loop 0 0 
   in
     
-  check_line_lengths () && check_bords () && check_es()
+  check_line_lengths() && check_bords() && check_es() && check_char() && check_contenu()
 ;;
