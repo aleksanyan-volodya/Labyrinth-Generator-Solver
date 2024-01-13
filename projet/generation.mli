@@ -1,4 +1,3 @@
-
 type dir = N | S | E | O ;; (* pour faciliter les directions (Nord, Sud, ... *)
 
 (* Renvoie la valeur reprsenté par la direction *)
@@ -15,11 +14,6 @@ val opposee: dir -> dir ;;
 
 (* Renvoie l'array de directions melangé *)
 val shuffle: dir array -> dir array ;;
-
-
-(* Affiche la grille "binaire" sous format souhaité en placant le START et le END *)
-val affichage: int array array -> int -> int ->unit ;;
-
 
 (* Algo de Backstage pour creer le laby.
 * La fonction utilise le backtracking pour creer le laby, 
