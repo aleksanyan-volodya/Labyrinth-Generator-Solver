@@ -19,3 +19,6 @@ val dfs_solution : char array array -> int -> int -> bool
 
 (* Resoud et affiche la solution du labyrinth *)
 val dfs_solve : char array array -> unit
+
+(* Meme fonction mais en couleurs *)
+val dfs_solve_couleurs : char array array -> unit

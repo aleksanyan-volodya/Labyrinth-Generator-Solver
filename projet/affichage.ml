@@ -6,9 +6,35 @@ let general_error err =
   failwith (Printexc.to_string err)
 ;;
 
+let reset = "\027[0m"
+let colorWhite = "\027[97m"
+let colorGrey = "\027[90m"
+let colorRed = "\027[91m"
+let colorGreen = "\027[92m"
+let colorBlue = "\027[94m"
+
+let color_char c =
+  match c with
+  | ' ' -> colorWhite
+  | '-' | '|' | '+' -> colorGrey
+  | 'S' | 'E' -> colorRed
+  | '.' -> colorGreen
+  | 'x' -> colorBlue
+  | _ -> ""
+
+let affiche_2D_array_couleurs array_2D =
+  Array.iter (fun arr ->
+      Array.iter (fun c ->
+          Printf.printf "%s%c%s " (color_char c) c reset
+        ) arr;
+      Printf.printf "\n"
+    ) array_2D;
+  Printf.printf "\n"
+;;
+
 let affiche_2D_array array_2D = 
   Array.iter (fun arr -> 
-    Array.iter (fun c -> Printf.printf "%c " c) arr; 
+    Array.iter (fun c -> Printf.printf "%c" c) arr; 
     Printf.printf "\n" ) array_2D; 
   Printf.printf "\n"
 ;;

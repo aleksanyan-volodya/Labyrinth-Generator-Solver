@@ -59,3 +59,13 @@ let dfs_solve grille =
 		end else
 			failwith "Solution non trouvee"
 	end else failwith "La grille n'est pas un labyrinthe"
+
+let dfs_solve_couleurs grille =
+	if Grid.est_lab grille then begin
+		let startX, startY = coordsS grille in
+		if dfs_solution grille startX startY then begin 
+			grille.(startX).(startY) <- 'S';
+			Affichage.affiche_2D_array_couleurs grille 
+		end else
+			failwith "Solution non trouvee"
+	end else failwith "La grille n'est pas un labyrinthe"
