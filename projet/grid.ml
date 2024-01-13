@@ -40,17 +40,27 @@ let print_with_filename filename =
 ;;
 
 
-let read_file_to_2D_array file_in =
-  let rec loop acc =
-    try
-      let line = input_line file_in in
-      let char_array = Array.init (String.length line) (String.get line) in
-      loop (char_array :: acc)
-    with End_of_file ->
-      close_in file_in;
-      Array.of_list (List.rev acc)
-  in
-  loop []
+let string_to_2D_array filename =
+  try
+    (* read_file_to_2D array: in_chanel -> char array array *)
+    let read_file_to_2D_array file_in =
+	  let rec loop acc =
+		try
+		  let line = input_line file_in in
+		  let char_array = Array.init (String.length line) (String.get line) in
+		  loop (char_array :: acc)
+		with End_of_file ->
+		  close_in file_in;
+		  Array.of_list (List.rev acc)
+	  in
+	  loop []
+	in
+    let in_channel = open_in filename in
+    let array_2D = read_file_to_2D_array in_channel in
+    close_in in_channel;
+    array_2D
+  with
+  | Sys_error msg -> Printf.eprintf "Erreur: %s\n" msg; exit 1
 ;;
 
 let affiche_2D_array array_2D = 
