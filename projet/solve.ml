@@ -1,19 +1,15 @@
-let coordsS grille =
-  let n = Array.length grille in
-  let rec loop i =
-	  if i >= n then (-1, -1)
-	  else
-		  let ligne = grille.(i) in
-		  let m = Array.length ligne in
-		  let rec loop2 j =
-			  if j >= m then loop (i+1)
-			  else if (ligne.(j) = 'S') then (i, j)
-			  else loop2 (j+1)
-		  in
-		  loop2 0
-  in
-  loop 0
-;;
+let coordsS grille = 
+	let height = Array.length grille in
+	let width = Array.length grille.(0) in
+	let rec loop i j x y =
+		if i >= height then (x,y)
+		else if j >= width then loop (i+1) 0 x y
+		else
+			match grille.(i).(j) with
+				| 'S' -> loop i (j+1) i j
+				| _ -> loop i (j+1) x y
+	in
+	loop 0 0 (-1) (-1)
 
 let estLibreE grille x y =
   grille.(x).(y+1) = ' '
