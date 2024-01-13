@@ -56,3 +56,23 @@ let voisinsLibres grille x y = (* Marche? *)
 
 (* let avance grille x y =  *)
 
+let rec dfs_solution grille x y =
+	match grille.(y).(x) with
+	 'E' -> true (* la fin *)
+	| ' ' -> 
+    grille.(y).(x) <- '.'; (* On marque *)
+
+    (* Check les direcetions possibles à prendre *)
+    (* S'il ne peut plus bouger il teste un autre chemin *)
+    if estLibreN grille x y && dfs_solution grille x (y - 1) then true
+    else if estLibreS grille x y && dfs_solution grille x (y + 1) then true
+    else if estLibreE grille x y && dfs_solution grille (x + 1) y then true
+    else if estLibreO grille x y && dfs_solution grille (x - 1) y then true
+
+    else begin
+      (* Backtrack si pas de chemins trouvé *)
+      (* en reaffichant en blanc (espace) la case *)
+      grille.(y).(x) <- ' '; 
+      false
+    end
+  | _ -> false (* en cas de mur ou case deja visite *)
