@@ -1,4 +1,3 @@
-
 (* --help *)
 let display_help_message () : unit =
 	Printf.printf "Options de Maze.exe:\n";
@@ -25,7 +24,8 @@ match Array.to_list Sys.argv with
   | [ _; "print"; file ] -> 
     Grid.print_with_filename file
   | [ _; "solve"; file ] -> 
-    failwith "Faire solve_lab file"(* solve_lab file *)
+  let lab = Grid.string_to_2D_array file in
+  Solve.dfs_solve lab
   | [ _; "random"; n; m; r] ->  
   let m = int_of_string m in 
   let n = int_of_string n in 
