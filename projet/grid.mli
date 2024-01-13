@@ -24,8 +24,8 @@ val read_file_listOfStrings : in_channel -> string list
 val print_with_filename : string -> unit 
 
 
-(* in_channel fichier vers Array 2D de chars *)
-val read_file_to_2D_array : in_channel -> char array array
+(* Renvoie le nom du fichier de la forme d'un char array array *)
+val string_to_2D_array: string -> char array array
 
 (* Affiche Array 2D de chars *)
 val affiche_2D_array : char array array -> unit
