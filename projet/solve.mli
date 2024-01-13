@@ -17,5 +17,5 @@ val estLibreS : char array array -> int -> int -> bool
 (* il renvoie vrai si trouvé (il y a toujours une solution donc toujours vrai) *)
 val dfs_solution : char array array -> int -> int -> bool
 
-(* Affiche la solution du labyrinth *)
+(* Resoud et affiche la solution du labyrinth *)
 val dfs_solve : char array array -> unit
