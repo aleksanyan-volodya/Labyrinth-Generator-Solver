@@ -10,11 +10,11 @@ Todo :
  - [] vérifier le bon nombre d'arguments dans sur la ligne de commande
   - [] vérifier pour le paramètre optionnel de géneration de laby (la seed)
  - [] vérifier que le fichier maze.exe ... <fichier> est de type .laby
- - [] Gerer la cas de solve
+ - [x] Gerer la cas de solve
 + Affichage de Laby
  - [x] Afficher le fichier <file.laby>
  - [x] fichier to 2D-Array of chars
-  - [] Ouvrir le document pour ensuite le passer à la fonction de lecture
+  - [x] Ouvrir le document pour ensuite le passer à la fonction de lecture
  - [x] afficher 2D Array
  - [x] verifier si le labyrinth est valide ou pas (cf. sujet)
 + Géneration de laby aléatoire
@@ -26,5 +26,5 @@ Todo :
 + Trouver un chemin dans un labyrinthe
  - [x] Trouver le chemin
  - [x] Afficher directement sur la grille par des '.' le chemin trouvé
- - [] Une meilleure affichage avec les caractères ANSI. (Volodya : Je m'en occupe)
+ - [x] Une meilleure affichage avec les caractères ANSI. (Volodya : Je m'en occupe)
  - [] Ajouter un paramètre supplementaire qui output "affichage demendé" ou "meilleure affichage"
