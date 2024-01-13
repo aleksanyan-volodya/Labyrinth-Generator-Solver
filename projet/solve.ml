@@ -55,7 +55,7 @@ let dfs_solve grille =
 		let startX, startY = coordsS grille in
 		if dfs_solution grille startX startY then begin 
 			grille.(startX).(startY) <- 'S';
-			Grid.affiche_array_2D grille 
+			Grid.affiche_2D_array grille 
 		end else
 			failwith "Solution non trouvee"
 	end else failwith "La grille n'est pas un labyrinthe"
