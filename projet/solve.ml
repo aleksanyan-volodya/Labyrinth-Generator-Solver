@@ -60,10 +60,33 @@ let dfs_solve grille =
 			failwith "Solution non trouvee"
 	end else failwith "La grille n'est pas un labyrinthe"
 
+let rec dfs_solution_couleurs grille x y =
+		match grille.(x).(y) with
+		 'E' -> true (* la fin *)
+		| ' ' | 'S' -> 
+		grille.(x).(y) <- '.'; (* On marque *)
+
+		(* Check les directions possibles à prendre *)
+		(* S'il ne peut plus bouger il teste un autre chemin *)
+		if estLibreN grille x y && dfs_solution_couleurs grille (x-1) y then true
+		else if estLibreS grille x y && dfs_solution_couleurs grille (x+1) y then true
+		else if estLibreE grille x y && dfs_solution_couleurs grille x (y+1) then true
+		else if estLibreO grille x y && dfs_solution_couleurs grille x (y-1) then true
+
+		else begin
+		  (* Backtrack si pas de chemins trouvé *)
+		  (* en reaffichant en blanc (espace) la case *)
+		  grille.(x).(y) <- '#'; 
+		  false
+		end
+	  | _ -> false (* en cas de mur ou case deja visite *) 
+
+
+
 let dfs_solve_couleurs grille =
 	if Grid.est_lab grille then begin
 		let startX, startY = coordsS grille in
-		if dfs_solution grille startX startY then begin 
+		if dfs_solution_couleurs grille startX startY then begin 
 			grille.(startX).(startY) <- 'S';
 			Affichage.affiche_2D_array_couleurs grille 
 		end else
