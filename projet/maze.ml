@@ -22,7 +22,7 @@ match Array.to_list Sys.argv with
   [ _; "--help" ] -> 
     display_help_message()
   | [ _; "print"; file ] -> 
-    Grid.print_with_filename file
+    Affichage.print_with_filename file
   | [ _; "solve"; file ] -> 
   let lab = Grid.string_to_2D_array file in
   Solve.dfs_solve lab
@@ -32,7 +32,7 @@ match Array.to_list Sys.argv with
   let r = int_of_string r in 
     Random.init r; (* initialisation par le seed *)
     let grille = Generation.backstage_generation n m 
-    in Generation.affichage grille n m
+    in Affichage.affichage grille n m
   | _ -> failwith "ligne de commande invalide"
 ;;
 
