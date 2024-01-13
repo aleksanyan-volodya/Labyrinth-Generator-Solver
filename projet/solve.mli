@@ -18,9 +18,9 @@ val estLibreS : char array array -> int -> int -> bool
 (* Renvoie true si la case actuel a une case voisine libre *)
 val voisinsLibres : char array array -> int -> int -> bool
 
-(* Renvoie une autre grille où l'algorithme a avancé *)
-(* val avance : char array array -> int -> int -> char array array *)
-
 (* algo utilsant le backtracking pour trouvé le chemin *)
 (* il renvoie vrai si trouvé (il y a toujours une solution donc toujours vrai) *)
 val dfs_solution : char array array -> int -> int -> bool
+
+(* Affiche la solution du labyrinth *)
+val dfs_solve : char array array -> unit
