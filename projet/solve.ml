@@ -50,25 +50,74 @@ let voisinsLibres grille x y = (* Marche? *)
 		estLibreN grille x y || estLibreS grille x y || estLibreO grille x y || estLibreE grille x y
 ;;
 
-(* let avance grille x y =  *)
 
+(* J'ai fais 2 version, la première a un peu plus de lignes mais ne modifie pas le S (en ne le remplaceant pas par un .) *)
+(* La deuxieme version a moins de lignes mais modifie le S et le transforme en . *)
+(* Je sais pas laquelle tu penses que c'est mieux *)
+
+(* Version qui ne modifie pas le S *)
 let rec dfs_solution grille x y =
-	match grille.(y).(x) with
-	 'E' -> true (* la fin *)
-	| ' ' -> 
-    grille.(y).(x) <- '.'; (* On marque *)
+		match grille.(x).(y) with
+		 'E' -> true (* la fin *)
+		| ' ' -> 
+		grille.(x).(y) <- '.'; (* On marque *)
 
-    (* Check les direcetions possibles à prendre *)
-    (* S'il ne peut plus bouger il teste un autre chemin *)
-    if estLibreN grille x y && dfs_solution grille x (y - 1) then true
-    else if estLibreS grille x y && dfs_solution grille x (y + 1) then true
-    else if estLibreE grille x y && dfs_solution grille (x + 1) y then true
-    else if estLibreO grille x y && dfs_solution grille (x - 1) y then true
+		(* Check les directions possibles à prendre *)
+		(* S'il ne peut plus bouger il teste un autre chemin *)
+		if estLibreN grille x y && dfs_solution grille (x-2) y then true
+		else if estLibreS grille x y && dfs_solution grille (x+2) y then true
+		else if estLibreE grille x y && dfs_solution grille x (y+2) then true
+		else if estLibreO grille x y && dfs_solution grille x (y-2) then true
 
-    else begin
-      (* Backtrack si pas de chemins trouvé *)
-      (* en reaffichant en blanc (espace) la case *)
-      grille.(y).(x) <- ' '; 
-      false
-    end
-  | _ -> false (* en cas de mur ou case deja visite *)
+		else begin
+		  (* Backtrack si pas de chemins trouvé *)
+		  (* en reaffichant en blanc (espace) la case *)
+		  grille.(x).(y) <- ' '; 
+		  false
+		end
+	  | 'S' -> (* On ne modifie pas S *)
+		if estLibreN grille x y && dfs_solution grille (x-2) y then true
+		else if estLibreS grille x y && dfs_solution grille (x+2) y then true
+		else if estLibreE grille x y && dfs_solution grille x (y+2) then true
+		else if estLibreO grille x y && dfs_solution grille x (y-2) then true
+
+		else begin
+		  (* En cas de Backtrack on ne modifie pas S *)
+		  false 
+		 end
+	  | _ -> false (* en cas de mur ou case deja visite *)
+
+
+(* Version qui modifie le S *)
+(* 	  
+let rec dfs_solution grille x y =
+		match grille.(x).(y) with
+		 'E' -> true (* la fin *)
+		| ' ' | 'S' -> 
+		grille.(x).(y) <- '.'; (* On marque *)
+
+		(* Check les directions possibles à prendre *)
+		(* S'il ne peut plus bouger il teste un autre chemin *)
+		if estLibreN grille x y && dfs_solution grille (x-2) y then true
+		else if estLibreS grille x y && dfs_solution grille (x+2) y then true
+		else if estLibreE grille x y && dfs_solution grille x (y+2) then true
+		else if estLibreO grille x y && dfs_solution grille x (y-2) then true
+
+		else begin
+		  (* Backtrack si pas de chemins trouvé *)
+		  (* en reaffichant en blanc (espace) la case *)
+		  grille.(x).(y) <- ' '; 
+		  false
+		end
+	  | _ -> false (* en cas de mur ou case deja visite *) 
+*)
+
+(* J'ai utilisé des fonctions de grid.ml, jsp si ça marche comme ça *)
+let dfs_solve grille =
+	if Grid.est_lab grille then begin
+		let startX, startY = coordsS grille in
+		if dfs_solution grille startX startY then 
+			Grid.affiche_array_2D grille 
+		else
+			failwith "Solution non trouvée"
+	end else failwith "La grille n'est pas un labyrinthe"
