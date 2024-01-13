@@ -20,3 +20,7 @@ val voisinsLibres : char array array -> int -> int -> bool
 
 (* Renvoie une autre grille où l'algorithme a avancé *)
 (* val avance : char array array -> int -> int -> char array array *)
+
+(* algo utilsant le backtracking pour trouvé le chemin *)
+(* il renvoie vrai si trouvé (il y a toujours une solution donc toujours vrai) *)
+val dfs_solution : char array array -> int -> int -> bool
