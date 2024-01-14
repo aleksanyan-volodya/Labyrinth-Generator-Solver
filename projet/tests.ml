@@ -580,12 +580,18 @@ let() =
 	Printf.printf "Int array array 2x2:\n";
 	let gen2x2 = backstage_generation 2 2 in 
 	affiche_2D_intarray gen2x2;
+	Printf.printf "Ce int array array 2x2 crée la grille suivante:\n";
+	affichage gen2x2 2 2;
 	Printf.printf "Int array array 5x5:\n";
 	let gen5x5 = backstage_generation 5 5 in 
 	affiche_2D_intarray gen5x5;
+	Printf.printf "Ce int array array 5x5 crée la grille suivante:\n";
+	affichage gen5x5 5 5;
 	Printf.printf "Int array array 8x8:\n";
 	let gen8x8 = backstage_generation 8 8 in 
 	affiche_2D_intarray gen8x8;
+	Printf.printf "Ce int array array 8x8 crée la grille suivante:\n";
+	affichage gen8x8 8 8;
 	Printf.printf "____________________________________________________________________________\n\n";
 	
 	Printf.printf "Tests de fonctions de solve.ml\n\n";
