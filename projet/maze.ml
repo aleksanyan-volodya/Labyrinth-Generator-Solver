@@ -25,6 +25,9 @@ match Array.to_list Sys.argv with
     Affichage.print_with_filename file
   | [ _; "solve"; file ] -> 
   let lab = Grid.string_to_2D_array file in
+  Solve.dfs_solve lab
+  | [ _; "solvecolor"; file ] -> 
+  let lab = Grid.string_to_2D_array file in
   Solve.dfs_solve_couleurs lab
   | [ _; "random"; n; m; r] ->  
   let m = int_of_string m in 
