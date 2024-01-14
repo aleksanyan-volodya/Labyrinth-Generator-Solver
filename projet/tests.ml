@@ -1,5 +1,5 @@
-(* A VOIR: Je ne sais pas si il y a une forme plus simple d'utiliser les fonctions des autres fichiers sans devoir les écrire à nouveau *)
 (* Dans ce fichier, on testera les fonctions des differents fichiers *)
+(* Si vous voulez voir les tests, allez a la ligne 456 *)
 
 (* Fonctions de generation.ml *)
 type dir = N | S | E | O;; (* pour faciliter les directions (Nord, Sud, ... *)
@@ -373,17 +373,85 @@ let dfs_solve grille =
 		end else
 			failwith "Solution non trouvee"
 	end else failwith "La grille n'est pas un labyrinthe"
+
+(* Affichage couleurs *)
+let reset = "\x1b[0m"
+let colorWhite = "\x1b[87;97m"
+let colorGrey = "\x1b[90;100m"
+let colorRed = "\x1b[5;37;41m"
+let colorGreen = "\x1b[32;42m"
+let colorBlue = "\x1b[36;46m"
+
+let color_char c =
+  match c with
+  | ' ' -> colorWhite
+  | '-' | '|' | '+' -> colorGrey
+  | 'S' | 'E' -> colorRed
+  | '.' -> colorGreen
+  | '#' -> colorBlue
+  | _ -> ""
+  
+(* Affichage de couleur *)
+let affiche_2D_array_couleurs array_2D =
+  Array.iter (fun arr ->
+      Array.iter (fun c ->
+          Printf.printf "%s%c %s" (color_char c) c reset
+        ) arr;
+      Printf.printf "\n"
+    ) array_2D;
+  Printf.printf "\n"
+;;
+
+
+let rec dfs_solution_couleurs grille x y =
+		match grille.(x).(y) with
+		 'E' -> true (* la fin *)
+		| ' ' | 'S' -> 
+		grille.(x).(y) <- '.'; (* On marque *)
+
+		(* Check les directions possibles à prendre *)
+		(* S'il ne peut plus bouger il teste un autre chemin *)
+		if estLibreN grille x y && dfs_solution_couleurs grille (x-1) y then true
+		else if estLibreS grille x y && dfs_solution_couleurs grille (x+1) y then true
+		else if estLibreE grille x y && dfs_solution_couleurs grille x (y+1) then true
+		else if estLibreO grille x y && dfs_solution_couleurs grille x (y-1) then true
+
+		else begin
+		  (* Backtrack si pas de chemins trouvé *)
+		  (* en reaffichant en blanc (espace) la case *)
+		  grille.(x).(y) <- '#'; 
+		  false
+		end
+	  | _ -> false (* en cas de mur ou case deja visite *) 
+
+
+
+let dfs_solve_couleurs grille =
+	if est_lab grille then begin
+		let startX, startY = coordsS grille in
+		if dfs_solution_couleurs grille startX startY then begin 
+			grille.(startX).(startY) <- 'S';
+			affiche_2D_array_couleurs grille 
+		end else
+			failwith "Solution non trouvee"
+	end else failwith "La grille n'est pas un labyrinthe"
+
 	
 (* FINAL fonctions de solve.ml *)
 (* _____________________________________________________________________________ *)
 
 
 
+(* Fonction extra pour tests *) 
 
+let affiche_2D_intarray array_2D = 
+  Array.iter (fun arr -> 
+    Array.iter (fun i -> Printf.printf "%d " i) arr; 
+    Printf.printf "\n" ) array_2D; 
+  Printf.printf "\n"
+;;
 
-
-
-
+(* ______________________________________________________________________________ *)
 
 let() =
 	
@@ -453,7 +521,22 @@ let() =
 		|] 
 	in
 	
-	
+	let grille8 = [|
+		[| '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; ' '; ' '; ' '; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; ' '; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; '|'; ' '; ' '; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; '-'; '+'; ' '; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; '|'; 'S'; ' '; ' '; '|'; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; ' '; ' '; '|'; ' '; ' '; ' '; '|' |];
+		[| '+'; ' '; '+'; '-'; '+'; ' '; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; '|'; ' '; ' '; ' '; ' '; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; 'E'; ' '; ' '; ' '; ' '; '|'; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		|] 
+	in
 	Printf.printf "grille1:\n";
 	affiche_2D_array grille1;
 	Printf.printf "grille2:\n";
@@ -468,6 +551,8 @@ let() =
 	affiche_2D_array grille6;
 	Printf.printf "grille7:\n";
 	affiche_2D_array grille7;
+	Printf.printf "grille8:\n";
+	affiche_2D_array grille8;
 	Printf.printf "____________________________________________________________________________\n\n";
 	
 	Printf.printf "Tests de fonctions de grid.ml\n\n";
@@ -480,8 +565,28 @@ let() =
 	Printf.printf "est_lab grille5 doit afficher false\nElle affiche: %b\n" (est_lab grille5);
 	Printf.printf "est_lab grille6 doit afficher false\nElle affiche: %b\n" (est_lab grille6);
 	Printf.printf "est_lab grille7 doit afficher true\nElle affiche: %b\n\n" (est_lab grille7);
+	Printf.printf "est_lab grille8 doit afficher true\nElle affiche: %b\n\n" (est_lab grille8);
 	Printf.printf "____________________________________________________________________________\n\n";
 	
+    Printf.printf "Tests de fonctions de generation.ml\n\n";
+	
+	Printf.printf "Tests de val dir_valeur : dir -> int\n";
+	Printf.printf "dir_valeur N doit renvoyer 1\nElle renvoie %d\n" (dir_valeur N);
+	Printf.printf "dir_valeur S doit renvoyer 2\nElle renvoie %d\n" (dir_valeur S);
+	Printf.printf "dir_valeur E doit renvoyer 4\nElle renvoie %d\n" (dir_valeur E);
+	Printf.printf "dir_valeur O doit renvoyer 8\nElle renvoie %d\n\n" (dir_valeur O);
+	
+	Printf.printf "Tests de val val backstage_generation : int -> int -> int array array\n";
+	Printf.printf "Int array array 2x2:\n";
+	let gen2x2 = backstage_generation 2 2 in 
+	affiche_2D_intarray gen2x2;
+	Printf.printf "Int array array 5x5:\n";
+	let gen5x5 = backstage_generation 5 5 in 
+	affiche_2D_intarray gen5x5;
+	Printf.printf "Int array array 8x8:\n";
+	let gen8x8 = backstage_generation 8 8 in 
+	affiche_2D_intarray gen8x8;
+	Printf.printf "____________________________________________________________________________\n\n";
 	
 	Printf.printf "Tests de fonctions de solve.ml\n\n";
 	
@@ -510,23 +615,55 @@ let() =
 	dfs_solve grille1;
 	Printf.printf "Solution grille7:\n";
 	dfs_solve grille7;
+	Printf.printf "Solution grille8:\n";
+	dfs_solve grille8;
+	
+	(* On réinitialise les grilles pour la solution couleur *)
+	let grille1 = [|
+		[| '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; 'E'; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+' |];
+		[| '|'; ' '; ' '; 'S'; '|' |];
+		[| '+'; '-'; '+'; '-'; '+' |];
+		|] 
+	in
+	
+	let grille7 = [|
+		[| '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; 'E'; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+' |];
+		[| '|'; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+' |];
+		[| '|'; 'S'; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; '-'; '+' |];
+		|] 
+	in 
+	
+	let grille8 = [|
+		[| '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; ' '; ' '; ' '; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; ' '; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; '|'; ' '; ' '; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; '-'; '+'; ' '; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; '|'; 'S'; ' '; ' '; '|'; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; ' '; ' '; ' '; ' '; '|'; ' '; ' '; ' '; '|' |];
+		[| '+'; ' '; '+'; '-'; '+'; ' '; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; ' '; '|'; ' '; ' '; ' '; ' '; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; ' '; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		[| '|'; 'E'; ' '; ' '; ' '; ' '; '|'; ' '; ' '; ' '; '|' |];
+		[| '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+'; '-'; '+' |];
+		|] 
+	in
+	
+	Printf.printf "Tests de val dfs_solve_couleurs : char array array -> unit\n";
+	Printf.printf "Solution couleur grille1:\n";
+	dfs_solve_couleurs grille1;
+	Printf.printf "Solution couleurs grille7:\n";
+	dfs_solve_couleurs grille7;
+	Printf.printf "Solution couleurs grille8:\n";
+	dfs_solve_couleurs grille8;
 
-(* Je sais pas si on doit faire les tests de generation.ml, il y a rien a tester je pense *)
-(* 	Printf.printf "____________________________________________________________________________\n\n"; *)
-	
-(* 	Printf.printf "Tests de fonctions de generation.ml\n\n";
-	
-	Printf.printf "Tests de val dir_valeur : dir -> int\n";
-	Printf.printf "dir_valeur N doit renvoyer 1\nElle renvoie %d\n" (dir_valeur N);
-	Printf.printf "dir_valeur S doit renvoyer 2\nElle renvoie %d\n" (dir_valeur S);
-	Printf.printf "dir_valeur E doit renvoyer 4\nElle renvoie %d\n" (dir_valeur E);
-	Printf.printf "dir_valeur O doit renvoyer 8\nElle renvoie %d\n\n" (dir_valeur O);
-	
-	Printf.printf "Tests de val val backstage_generation : int -> int -> int array array\n";
-	let gen5x5 = backstage_generation 5 5 in *)
-	
-	
-	
 
 ;;
 
