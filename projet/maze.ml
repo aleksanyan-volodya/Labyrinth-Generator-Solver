@@ -4,7 +4,11 @@ let display_help_message () : unit =
 
 	Printf.printf ("\nmaze.exe print <fichier.laby> : 
     lit le labyrinthe se trouvant dans le fichier fichier.laby 
-    et l’affiche dans la console\n");
+    et l’affiche dans la console\n")
+  ;
+  Printf.printf ("\nmaze.exe print --color <fichier.laby> : 
+    lit le labyrinthe se trouvant dans le fichier fichier.laby 
+    et l’affiche dans la console avec l'affichage amélioré\n");
 
 	Printf.printf ("\nmaze.exe solve <fichier.laby> : 
     lit le labyrinthe se trouvant dans le fichier fichier.laby et
@@ -17,7 +21,7 @@ let display_help_message () : unit =
 	Printf.printf ("\nmaze.exe random <n> <m>: 
     génère un labyrinthe aléatoire de hauteur n et de largeur m.\n")
   ;
-  Printf.printf ("\nmaze.exe random --seed <n> <m> [r] : 
+  Printf.printf ("\nmaze.exe random --seed <n> <m> <r> : 
     génère un labyrinthe aléatoire de hauteur n et de largeur m
     utilise éventuellement l’entier positif r comme graine initiale 
     pour le générateur de nombres aléatoires.\n\n")
@@ -30,6 +34,9 @@ match Array.to_list Sys.argv with
     display_help_message()
   | [ _; "print"; file ] -> 
     Affichage.print_with_filename file
+  | [ _; "print"; "--color"; file ] -> (* Affichage amélioré du labyrinthe *)
+  let lab = Grid.string_to_2D_array file in
+  Affichage.affiche_2D_array_couleurs lab
   | [ _; "solve"; file ] -> (* Solution normale*)
   let lab = Grid.string_to_2D_array file in
   Solve.dfs_solve lab
