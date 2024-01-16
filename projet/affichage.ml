@@ -24,6 +24,7 @@ let color_char c =
 ;;
 
 let affiche_2D_array_couleurs array_2D =
+	Printf.printf "\x1b[H";
   Array.iter (fun arr ->
       Array.iter (fun c ->
           Printf.printf "%s%c %s" (color_char c) c reset
