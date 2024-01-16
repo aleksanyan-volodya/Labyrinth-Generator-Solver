@@ -6,12 +6,12 @@ let general_error err =
   failwith (Printexc.to_string err)
 ;;
 
-let reset = "\x1b[0m"
-let colorWhite = "\x1b[87;97m"
-let colorGrey = "\x1b[90;100m"
-let colorRed = "\x1b[5;37;41m"
-let colorGreen = "\x1b[32;42m"
-let colorBlue = "\x1b[36;46m"
+let reset = "\x1b[0m" ;;
+let colorWhite = "\x1b[87;97m" ;;
+let colorGrey = "\x1b[90;100m" ;;
+let colorRed = "\x1b[5;37;41m" ;;
+let colorGreen = "\x1b[32;42m" ;;
+let colorBlue = "\x1b[36;46m" ;;
 
 let color_char c =
   match c with
@@ -21,6 +21,7 @@ let color_char c =
   | '.' -> colorGreen
   | '#' -> colorBlue
   | _ -> ""
+;;
 
 let affiche_2D_array_couleurs array_2D =
   Array.iter (fun arr ->
@@ -41,11 +42,9 @@ let affiche_2D_array array_2D =
 
 let print_with_filename filename =
   try
-    (* val print_in_channel : in_chanel -> unit *)
 	let rec print_in_channel file_in =
 		try
 			Printf.printf "%s\n" (input_line file_in); 
-		    (* lit la premiere ligne à chaque appel *)
 		    print_in_channel file_in
 		with
 		  End_of_file -> 

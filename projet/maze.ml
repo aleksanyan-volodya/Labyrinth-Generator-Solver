@@ -2,32 +2,29 @@
 let display_help_message () : unit =
 	Printf.printf "Options de Maze.exe:\n";
 
-	Printf.printf ("\nmaze.exe print <fichier.laby> : 
-    lit le labyrinthe se trouvant dans le fichier fichier.laby 
-    et l’affiche dans la console\n")
+	Printf.printf ("\n\t\x1b[1mmaze.exe print <fichier.laby> :\x1b[22m 
+    Lit le labyrinthe se trouvant dans le fichier <fichier.laby> .
+    L’affiche dans la console\n")
   ;
-  Printf.printf ("\nmaze.exe print --color <fichier.laby> : 
-    lit le labyrinthe se trouvant dans le fichier fichier.laby 
-    et l’affiche dans la console avec l'affichage amélioré\n");
+  Printf.printf ("\n\t\x1b[1mmaze.exe print --color <fichier.laby> :\x1b[22m 
+    Lit le labyrinthe se trouvant dans le fichier <fichier.laby>.
+    L'affiche dans la console avec l'affichage amélioré\n");
 
-	Printf.printf ("\nmaze.exe solve <fichier.laby> : 
-    lit le labyrinthe se trouvant dans le fichier fichier.laby et
-    l’affiche dans la console en mettant en évidence le chemin du départ vers l’arrivée\n")
+	Printf.printf ("\n\t\x1b[1mmaze.exe solve <fichier.laby> : \x1b[22m
+    Lit le labyrinthe se trouvant dans le fichier <fichier.laby>.
+    L’affiche dans la console en mettant en évidence le chemin du départ vers l’arrivée\n")
   ;
-  Printf.printf ("\nmaze.exe solve --color <fichier.laby> : 
-    lit le labyrinthe se trouvant dans le fichier fichier.laby et
-    l’affiche dans la console en mettant en évidence le chemin du départ vers l’arrivée, en utilisant l'affichage amélioré\n")
+  Printf.printf ("\n\t\x1b[1mmaze.exe solve --color <fichier.laby> : \x1b[22m
+    Lit le labyrinthe se trouvant dans le fichier fichier.laby.
+    L’affiche dans la console en mettant en évidence le chemin du départ vers l’arrivée en couleurs\n")
   ;
-  Printf.printf ("\nmaze.exe solve --track <fichier.laby> : 
-    lit le labyrinthe se trouvant dans le fichier fichier.laby et
-    l’affiche dans la console à chaque pas de l'algorithme de solution en mettant en évidence le chemin du départ vers l’arrivée, en utilisant l'affichage amélioré\n")
+  Printf.printf ("\n\t\x1b[1mmaze.exe solve --track <fichier.laby> : \x1b[22m
+    Lit le labyrinthe se trouvant dans le fichier fichier.laby.
+    L’affiche dans la console à chaque pas de l'algorithme de solution.\n")
   ;
-	Printf.printf ("\nmaze.exe random <n> <m>: 
-    génère un labyrinthe aléatoire de hauteur n et de largeur m.\n")
-  ;
-  Printf.printf ("\nmaze.exe random --seed <n> <m> <r> : 
-    génère un labyrinthe aléatoire de hauteur n et de largeur m
-    utilise éventuellement l’entier positif r comme graine initiale 
+	Printf.printf ("\n\t\x1b[1mmaze.exe random <n> <m> [r] : \x1b[22m
+    Génère un labyrinthe aléatoire de hauteur <n> et de largeur <m>.
+    Utilise éventuellement l’entier positif [r] comme graine initiale 
     pour le générateur de nombres aléatoires.\n\n")
 ;;
 
@@ -36,34 +33,42 @@ let display_help_message () : unit =
 match Array.to_list Sys.argv with
   [ _; "--help" ] -> 
     display_help_message()
+
   | [ _; "print"; file ] -> 
     Affichage.print_with_filename file
-  | [ _; "print"; "--color"; file ] -> (* Affichage amélioré du labyrinthe *)
-  let lab = Grid.string_to_2D_array file in
-  Affichage.affiche_2D_array_couleurs lab
-  | [ _; "solve"; file ] -> (* Solution normale*)
-  let lab = Grid.string_to_2D_array file in
-  Solve.dfs_solve lab
-  | [ _; "solve"; "--color"; file ] -> (* Solution avec affichage amélioré *)
-  let lab = Grid.string_to_2D_array file in
-  Solve.dfs_solve_couleurs lab
+
+  (* Affichage amélioré du labyrinthe *)
+  | [ _; "print"; "--color"; file ] -> 
+    let lab = Grid.string_to_2D_array file in
+    Affichage.affiche_2D_array_couleurs lab
+
+  (* Solution normale*)
+  | [ _; "solve"; file ] -> 
+    let lab = Grid.string_to_2D_array file in
+    Solve.dfs_solve lab
+  
+  (* Solution avec affichage amélioré *)
+  | [ _; "solve"; "--color"; file ] -> 
+    let lab = Grid.string_to_2D_array file in
+    Solve.dfs_solve_couleurs lab
+  
   | [ _; "solve"; "--track"; file ] -> 
-  let lab = Grid.string_to_2D_array file in
-  Solve.dfs_solve_track lab
-  | [ _; "random"; n; m] ->  
-  let m = int_of_string m in 
-  let n = int_of_string n in 
-  let r = int_of_float (Unix.time ()) in (* Pour générer un seed différent à chaque fois*) 
-    Random.init r; (* initialisation par le seed *)
-    let grille = Generation.backstage_generation n m 
-    in Affichage.affichage grille n m
-  | [ _; "random --seed"; n; m; r] ->  (* Pour choisir le seed manuellement *)
-  let m = int_of_string m in 
-  let n = int_of_string n in 
-  let r = int_of_string r in 
-    Random.init r; (* initialisation par le seed *)
-    let grille = Generation.backstage_generation n m 
-    in Affichage.affichage grille n m
-  | _ -> failwith "ligne de commande invalide"
+    let lab = Grid.string_to_2D_array file in
+    Solve.dfs_solve_track lab
+  
+  | [_; "random"; n; m] | [_; "random"; n; m; _] ->
+    let n = int_of_string n in
+    let m = int_of_string m in
+    let r =
+      match Array.length Sys.argv with
+      | 5 -> int_of_string Sys.argv.(4)
+      | _ -> int_of_float (Unix.time ())
+    in
+      Random.init r; (* initialisation par le seed *)
+      let grille = Generation.backstage_generation n m 
+      in Affichage.affichage grille n m
+
+  | _ -> 
+  failwith "ligne de commande invalide"
 ;;
 
