@@ -48,7 +48,7 @@ let rec dfs_solution grille x y =
 		  false
 		end
 	  | _ -> false (* en cas de mur ou case deja visite *) 
-
+;;
 
 let dfs_solve grille =
 	if Grid.est_lab grille then begin
@@ -59,7 +59,7 @@ let dfs_solve grille =
 		end else
 			failwith "Solution non trouvee"
 	end else failwith "La grille n'est pas un labyrinthe"
-
+;;
 let rec dfs_solution_couleurs grille x y =
 		match grille.(x).(y) with
 		 'E' -> true (* la fin *)
@@ -80,8 +80,7 @@ let rec dfs_solution_couleurs grille x y =
 		  false
 		end
 	  | _ -> false (* en cas de mur ou case deja visite *) 
-
-
+;;
 
 let dfs_solve_couleurs grille =
 	if Grid.est_lab grille then begin
@@ -92,3 +91,39 @@ let dfs_solve_couleurs grille =
 		end else
 			failwith "Solution non trouvee"
 	end else failwith "La grille n'est pas un labyrinthe"
+;;
+let rec dfs_solution_track grille x y =
+		match grille.(x).(y) with
+		 'E' -> true (* la fin *)
+		| ' ' | 'S' -> 
+		grille.(x).(y) <- '.'; (* On marque *)
+		Affichage.affiche_2D_array_couleurs grille;
+		let pause_seconde = 0.25 in  (* durée de la pause en secondes *)
+		ignore (Unix.select [] [] [] pause_seconde);
+
+
+		(* Check les directions possibles à prendre *)
+		(* S'il ne peut plus bouger il teste un autre chemin *)
+		if estLibreN grille x y && dfs_solution_track grille (x-1) y then true
+		else if estLibreS grille x y && dfs_solution_track grille (x+1) y then true
+		else if estLibreE grille x y && dfs_solution_track grille x (y+1) then true
+		else if estLibreO grille x y && dfs_solution_track grille x (y-1) then true
+
+		else begin
+		  (* Backtrack si pas de chemins trouvé *)
+		  (* en reaffichant en blanc (espace) la case *)
+		  grille.(x).(y) <- '#'; 
+		  false
+		end
+	  | _ -> false (* en cas de mur ou case deja visite *) 
+;;
+let dfs_solve_track grille =
+	if Grid.est_lab grille then begin
+		let startX, startY = coordsS grille in
+		if dfs_solution_track grille startX startY then begin 
+			grille.(startX).(startY) <- 'S';
+			Affichage.affiche_2D_array_couleurs grille 
+		end else
+			failwith "Solution non trouvee"
+	end else failwith "La grille n'est pas un labyrinthe"
+;;
