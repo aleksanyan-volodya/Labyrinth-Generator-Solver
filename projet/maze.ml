@@ -18,6 +18,10 @@ let display_help_message () : unit =
     lit le labyrinthe se trouvant dans le fichier fichier.laby et
     l’affiche dans la console en mettant en évidence le chemin du départ vers l’arrivée, en utilisant l'affichage amélioré\n")
   ;
+  Printf.printf ("\nmaze.exe solve --track <fichier.laby> : 
+    lit le labyrinthe se trouvant dans le fichier fichier.laby et
+    l’affiche dans la console à chaque pas de l'algorithme de solution en mettant en évidence le chemin du départ vers l’arrivée, en utilisant l'affichage amélioré\n")
+  ;
 	Printf.printf ("\nmaze.exe random <n> <m>: 
     génère un labyrinthe aléatoire de hauteur n et de largeur m.\n")
   ;
@@ -43,6 +47,9 @@ match Array.to_list Sys.argv with
   | [ _; "solve"; "--color"; file ] -> (* Solution avec affichage amélioré *)
   let lab = Grid.string_to_2D_array file in
   Solve.dfs_solve_couleurs lab
+  | [ _; "solve"; "--track"; file ] -> 
+  let lab = Grid.string_to_2D_array file in
+  Solve.dfs_solve_track lab
   | [ _; "random"; n; m] ->  
   let m = int_of_string m in 
   let n = int_of_string n in 
