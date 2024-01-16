@@ -98,8 +98,6 @@ let rec dfs_solution_track grille x y =
 		| ' ' | 'S' -> 
 		grille.(x).(y) <- '.'; (* On marque *)
 		Affichage.affiche_2D_array_couleurs grille;
-		let pause_seconde = 0.25 in  (* durée de la pause en secondes *)
-		ignore (Unix.select [] [] [] pause_seconde);
 
 
 		(* Check les directions possibles à prendre *)
