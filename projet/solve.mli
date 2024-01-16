@@ -20,9 +20,6 @@ val dfs_solution : char array array -> int -> int -> bool
 (* Meme fontion mais affiche x pour le mauvais chemain emprenté *)
 val dfs_solution_couleurs : char array array -> int -> int -> bool
 
-(* Meme fonction mais affiche le labyrinthe à chaque appel *)
-val dfs_solution_track : char array array -> int -> int -> bool
-
 (* Resoud et affiche la solution du labyrinth *)
 val dfs_solve : char array array -> unit
 
