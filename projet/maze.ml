@@ -61,7 +61,7 @@ match Array.to_list Sys.argv with
     let m = int_of_string m in
     let r =
       match Array.length Sys.argv with
-      | 6 -> int_of_string Sys.argv.(4)
+      | 5 -> int_of_string Sys.argv.(4)
       | _ -> int_of_float (Unix.time ())
     in
       Random.init r; (* initialisation par le seed *)
